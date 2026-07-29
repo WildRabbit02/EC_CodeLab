@@ -1,0 +1,86 @@
+# EGO-PLANNER风格轨迹规划器配置
+# 参考EGO-PLANNER设计，适配四相机+激光雷达系统
+
+planner:
+  # 基本规划参数
+  max_velocity: 5.0          # 最大速度 (m/s)
+  max_acceleration: 3.0      # 最大加速度 (m/s^2)
+  planning_horizon: 3.0      # 规划时域 (秒)
+  num_segments: 20           # 轨迹分段数
+  
+  # 优化迭代参数
+  max_iterations: 100        # 最大优化迭代次数
+  learning_rate: 0.1         # 梯度下降学习率
+  convergence_threshold: 0.0001  # 收敛阈值
+
+# 代价函数权重
+cost_weights:
+  smoothness: 1.0            # 平滑性代价权重
+  obstacle: 10.0             # 避障代价权重
+  fov: 5.0                   # 视场角约束权重（保持动态目标可见）
+  goal: 8.0                  # 目标点代价权重
+
+# 安全参数
+safety:
+  min_obstacle_distance: 1.0   # 最小障碍物距离 (米)
+  emergency_stop_distance: 0.5 # 紧急停止距离 (米)
+
+# 四相机配置（与无人机四角视觉角度一致）
+# 假设无人机为"X"型布局，四个相机分别朝向四个角
+cameras:
+  front_left:
+    position: [0.15, 0.15, 0.0]    # 机体坐标系位置 (米)
+    direction: [0.707, 0.707, 0.0] # 朝向 (归一化向量，45度角)
+    up: [0.0, 0.0, 1.0]            # 上方向
+    h_fov: 1.047                   # 水平视场角 60度 (弧度)
+    v_fov: 0.785                   # 垂直视场角 45度 (弧度)
+    near_plane: 0.5                # 近裁剪面 (米)
+    far_plane: 20.0                # 远裁剪面 (米)
+  
+  front_right:
+    position: [0.15, -0.15, 0.0]
+    direction: [0.707, -0.707, 0.0]  # -45度角
+    up: [0.0, 0.0, 1.0]
+    h_fov: 1.047
+    v_fov: 0.785
+    near_plane: 0.5
+    far_plane: 20.0
+  
+  back_left:
+    position: [-0.15, 0.15, 0.0]
+    direction: [-0.707, 0.707, 0.0]  # 135度角
+    up: [0.0, 0.0, 1.0]
+    h_fov: 1.047
+    v_fov: 0.785
+    near_plane: 0.5
+    far_plane: 20.0
+  
+  back_right:
+    position: [-0.15, -0.15, 0.0]
+    direction: [-0.707, -0.707, 0.0] # -135度角
+    up: [0.0, 0.0, 1.0]
+    h_fov: 1.047
+    v_fov: 0.785
+    near_plane: 0.5
+    far_plane: 20.0
+
+# 地图参数
+map:
+  resolution: 0.2              # 体素分辨率 (米)
+  map_size: 20.0               # 局部地图边长 (米)
+  esdf_update_freq: 10.0       # ESDF更新频率 (Hz)
+  dynamic_object_decay: 0.9    # 动态目标概率衰减系数
+
+# 动态目标跟踪参数
+dynamic_objects:
+  max_objects: 50              # 最大跟踪目标数
+  prediction_horizon: 2.0      # 预测时域 (秒)
+  min_confidence: 0.3          # 最小置信度阈值
+  velocity_smooth_factor: 0.8  # 速度平滑因子
+
+# 重规划触发条件
+replanning:
+  enable: true
+  time_interval: 0.1           # 重规划时间间隔 (秒)
+  trajectory_deviation: 0.5    # 轨迹偏离阈值 (米)
+  new_obstacle_distance: 1.0   # 新障碍物出现距离 (米)

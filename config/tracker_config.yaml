@@ -1,0 +1,69 @@
+# Multi-Object Tracker Configuration (DeepSORT)
+# For dynamic object tracking with camera-LiDAR fusion
+
+tracker:
+  type: "deepsort"
+  
+  detection:
+    model: "yolov8n"
+    confidence_threshold: 0.5
+    nms_threshold: 0.45
+    input_width: 640
+    input_height: 640
+    classes:
+      - "person"
+      - "car"
+      - "truck"
+      - "bus"
+      - "bicycle"
+      - "motorcycle"
+      
+  deepsort:
+    # ReID model settings
+    reid_model: "osnet_x0_25"
+    embedding_size: 512
+    
+    # Kalman Filter
+    kalman_filter:
+      use_cuda: true
+      
+    # Matching
+    matching_threshold: 0.3
+    min_confidence: 0.3
+    
+    # Track management
+    max_age: 30          # frames to keep track without detection
+    min_hits: 3          # minimum detections to confirm track
+    iou_threshold: 0.7
+    
+    # Budget for feature matching
+    budget: 100
+    
+  fusion:
+    enable: true
+    method: "early_fusion"  # early_fusion or late_fusion
+    
+    # Camera-LiDAR calibration
+    extrinsic:
+      R: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      T: [0, 0, 0]
+      
+    # Temporal synchronization
+    time_sync:
+      max_delay_ms: 50
+      interpolation: true
+      
+    # Spatial fusion
+    spatial:
+      projection_method: "point_to_image"
+      depth_threshold: 2.0  # meters
+      
+  output:
+    save_tracks: true
+    visualize: true
+    publish_topic: "/tracked_objects"
+    
+  performance:
+    gpu_id: 0
+    batch_size: 4
+    max_fps: 30

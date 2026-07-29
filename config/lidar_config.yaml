@@ -1,0 +1,44 @@
+# RoboSense RS-LiDAR-M1P Configuration
+# LiDAR settings for dynamic object detection
+
+lidar:
+  device:
+    name: "RS-LiDAR-M1P"
+    manufacturer: "RoboSense"
+    model: "M1P"
+    
+  connection:
+    type: "ethernet"  # or "usb"
+    host_ip: "192.168.1.100"
+    lidar_ip: "192.168.1.200"
+    data_port: 2368
+    gps_port: 8308
+    
+  scanning:
+    min_range: 0.5      # meters
+    max_range: 150.0    # meters
+    vertical_angle_min: -25.0  # degrees
+    vertical_angle_max: 15.0   # degrees
+    horizontal_fov: 120.0      # degrees
+    vertical_channels: 128
+    
+  point_cloud:
+    frame_id: "lidar_link"
+    publish_rate: 10.0  # Hz
+    max_points: 300000
+    
+  calibration:
+    extrinsic_file: "config/lidar_extrinsic.yaml"
+    intrinsic_file: "config/lidar_intrinsic.yaml"
+    
+  processing:
+    ground_removal: true
+    outlier_removal: true
+    voxel_filter:
+      enable: true
+      leaf_size: 0.1  # meters
+      
+  sync:
+    camera_sync: true
+    timestamp_offset: 0.0  # ms
+    max_time_diff: 0.05    # seconds
