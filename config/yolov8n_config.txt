@@ -1,0 +1,23 @@
+# YOLOv8n TensorRT Configuration for DeepStream
+
+[property]
+gpu-id=0
+net-scale-factor=0.0039215697906977358
+model-color-format=0
+offsets=0.0;0.0;0.0
+model-engine-file=/workspace/models/yolov8n.engine
+labelfile-path=/workspace/config/labels.txt
+batch-size=4
+network-mode=0
+num-detected-classes=80
+interval=0
+gie-unique-id=1
+is-classifier=0
+maintain-aspect-ratio=1
+parse-func=0
+custom-lib-path=/opt/nvidia/deepstream/deepstream/lib/libnvdsinfer_customparser_YOLO.so
+output-blob-names=output0
+
+[class-attrs-all]
+pre-cluster-threshold=0.45
+topk=300
